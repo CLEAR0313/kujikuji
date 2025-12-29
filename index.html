@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>2026年 恋みくじ</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body {
+  margin: 0;
+  font-family: "Hiragino Mincho ProN", "Yu Mincho", serif;
+  background: radial-gradient(circle at top, #4a0000, #140000);
+  color: #fff;
+  text-align: center;
+}
+
+.container {
+  max-width: 420px;
+  margin: auto;
+  padding: 24px 16px 60px;
+}
+
+/* ---------- 引く前 ---------- */
+.title {
+  font-size: 22px;
+  margin-bottom: 8px;
+}
+
+.subtitle {
+  font-size: 16px;
+  opacity: .9;
+  margin-bottom: 20px;
+}
+
+.desc {
+  font-size: 14px;
+  line-height: 1.7;
+  margin-bottom: 20px;
+}
+
+.present {
+  font-size: 13px;
+  background: rgba(255,255,255,.1);
+  padding: 12px;
+  border-radius: 8px;
+  margin-bottom: 24px;
+}
+
+.draw-btn {
+  background: linear-gradient(135deg, #ffd27a, #ff9f43);
+  color: #4a0000;
+  border: none;
+  border-radius: 30px;
+  padding: 14px 36px;
+  font-size: 16px;
+  cursor: pointer;
+  box-shadow: 0 0 20px rgba(255,200,120,.6);
+}
+
+/* ---------- おみくじ演出 ---------- */
+#omikuji-area {
+  display: none;
+  margin-top: 30px;
+}
+
+.omikuji {
+  width: 180px;
+  height: 260px;
+  margin: auto;
+  background: #fff7e6;
+  border: 4px solid #c00;
+  border-radius: 8px;
+  position: relative;
+  animation: open 1.2s ease forwards;
+}
+
+@keyframes open {
+  from { transform: scaleY(0.2); opacity: 0; }
+  to { transform: scaleY(1); opacity: 1; }
+}
+
+.omikuji-header {
+  border-bottom: 3px solid #c00;
+  color: #c00;
+  font-size: 22px;
+  padding: 6px 0;
+}
+
+.omikuji-result {
+  font-size: 48px;
+  color: #c00;
+  margin-top: 40px;
+  font-weight: bold;
+}
+
+.omikuji-text {
+  color: #400;
+  font-size: 14px;
+  margin: 20px;
+  line-height: 1.6;
+}
+
+/* ---------- 光演出 ---------- */
+.light-wrap {
+  position: relative;
+  width: 200px;
+  height: 40px;
+  margin: 10px auto 0;
+}
+
+.light-circle {
+  position: absolute;
+  top: -80px;
+  left: 50%;
+  width: 200px;
+  height: 200px;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(255,220,150,0.6) 0%,
+    rgba(255,220,150,0.3) 35%,
+    rgba(255,220,150,0.15) 55%,
+    rgba(255,220,150,0) 70%
+  );
+  filter: blur(2px);
+  animation: slowRotate 18s linear infinite;
+  z-index: -1;
+}
+
+@keyframes slowRotate {
+  from { transform: translateX(-50%) rotate(0deg); }
+  to { transform: translateX(-50%) rotate(360deg); }
+}
+
+/* ---------- 結果下 ---------- */
+.result-block {
+  margin-top: 30px;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.teacher {
+  margin-top: 20px;
+  background: rgba(255,255,255,.08);
+  padding: 12px;
+  border-radius: 10px;
+}
+
+.teacher p {
+  margin: 6px 0;
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<!-- 引く前 -->
+<div id="before">
+  <div class="title">2026年<br>クリアであなたの運勢を占おう！</div>
+  <div class="subtitle">恋みくじ編</div>
+
+  <div class="desc">
+    あなたの2026年の恋愛はどうなる？<br>
+    出会いの時期・思いを寄せる相手や運命の人..<br>
+    気になるあなたの恋愛運を引いて確かめよう！
+  </div>
+
+  <div class="present">
+    プレゼント内容はこちら▼<br>
+    大吉：200pt 🎁<br>
+    中吉：100pt 🎁<br>
+    小吉：50pt 🎁<br>
+    吉：10pt 🎁
+  </div>
+
+  <button class="draw-btn" onclick="draw()">おみくじを引く</button>
+</div>
+
+<!-- 引いた後 -->
+<div id="omikuji-area">
+  <div class="omikuji">
+    <div class="omikuji-header">おみくじ</div>
+    <div class="omikuji-result" id="result"></div>
+    <div class="omikuji-text" id="message"></div>
+  </div>
+
+  <div class="light-wrap">
+    <div class="light-circle"></div>
+  </div>
+
+  <div class="result-block">
+    <strong>運勢について<br>詳しく知りたい方はこちら▼</strong>
+
+    <div class="teacher">
+      <p>
+        <a style="font-size:13px;color:#7cc7ff"
+        href="https://app-clear.com/open?act=otherprofile-6719903e544bc272835b86ce"
+        target="_blank">凪先生はこちら</a><br>
+        2025年間ランキングNo1鑑定師
+      </p>
+
+      <p>
+        <a style="font-size:13px;color:#7cc7ff"
+        href="https://app-clear.com/open?act=otherprofile-67524e81b9fef21451ecf142"
+        target="_blank">杏月先生はこちら</a><br>
+        チャット/電話/対面実績No1先生
+      </p>
+
+      <p>
+        <a style="font-size:13px;color:#7cc7ff"
+        href="https://app-clear.com/open?act=otherprofile-678e1f9fad851c643e097b89"
+        target="_blank">星洸先生はこちら</a><br>
+        高評価レビュー/満足度No1先生
+      </p>
+    </div>
+  </div>
+</div>
+
+</div>
+
+<script>
+function draw() {
+  const list = [
+    { r: "大吉", m: "願いが叶いやすい年。自身を持って進んで良し！" },
+    { r: "中吉", m: "知人、職場、趣味など人との縁が運気を高める兆し！" },
+    { r: "小吉", m: "日々の小さな幸せを大切に！自然と運が寄ってくる！" },
+    { r: "吉", m: "安定した流れの年。継続がカギ！" }
+  ];
+
+  const pick = list[Math.floor(Math.random() * list.length)];
+  document.getElementById("result").textContent = pick.r;
+  document.getElementById("message").textContent = pick.m;
+
+  document.getElementById("before").style.display = "none";
+  document.getElementById("omikuji-area").style.display = "block";
+}
+</script>
+
+</body>
+</html>
